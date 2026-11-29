@@ -173,7 +173,7 @@ Local development records on 300 SWE-bench Lite problems:
 | Repair Setting | Resolved | Resolve Rate |
 | --- | ---: | ---: |
 | **Initial repair without experience** | 196 / 300 | **65.33%** |
-| **Initial repair with experience** | 211 / 300 | **70.33%** |
+| **Initial repair with experience** | 227 / 300 | **75.67%** |
 
 ## Explore the Code
 
