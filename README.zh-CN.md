@@ -182,11 +182,19 @@ flowchart LR
 
 ### 面向版本与并发更新的经验 RAG
 
-- **MySQL 保存正式经验与 revision**：召回和提案绑定具体版本，支持追溯经验依据。
-- **Qdrant 承担向量候选检索**：按作用域过滤候选，结合向量相似度与经验质量进行排序；通过配置启用。
-- **TTL 抖动与短租约重建锁**：分散缓存失效时间，收敛热点回源请求。
-- **成功经验通过提案合并**：修复结果生成 observation 和经验提案，由经验维护流程执行新增、更新或不变决策。
-- **版本检查与索引对账**：过期提案重新基于当前版本判断；向量索引通过后台任务补齐和对账。
+**高并发记忆服务**：结合 Qdrant 与 MySQL，兼顾记忆检索速度与并发更新的可靠性。检索侧由 Qdrant 按全局/仓库作用域进行向量召回，结合历史使用质量重排，直接从 Payload 返回完整正文；在固定数据规模的微基准中，相比 MySQL 候选扫描，平均检索耗时降低约 **92%**。存储侧将修复任务的改进先保存为提案，再由合并 Worker 异步处理；提交时通过基础版本校验、悲观写锁与实体乐观锁防止并发覆盖，并在同一 MySQL 事务中保存记忆变更和索引同步待办，通过后台重试与定期全量对账保障双库最终一致性。经验仅作为 Coordinator 的参考假设，采用前仍需对照当前源码核验。
+
+项目保留关键词检索路径，用于未启用 Qdrant 时的检索与降级；**当前 Qdrant 路径使用向量相似度与质量分排序，不包含关键词重排**。
+
+三种读链路体现了从主库直读、回表校验到独立检索副本的演进：
+
+| 方案 | 读链路与特点 | 一致性取舍 | 平均耗时 | P95 |
+| --- | --- | --- | ---: | ---: |
+| **MySQL 候选扫描** | 按作用域读取候选向量与正文，由应用计算余弦相似度；候选量越大，传输和计算成本越高 | 正文直接来自主库，不存在异步副本延迟 | 35.75 ms | 39.96 ms |
+| **旧版 Qdrant + MySQL 回表** | Qdrant 召回候选 ID，再批量读取 MySQL 正文，增加一次数据库访问 | 可按主库当前状态与版本过滤过期命中，但索引尚未同步时仍可能漏召回，并非整个检索强一致 | 3.20 ms | 3.89 ms |
+| **新版 Qdrant Payload 直读** | Qdrant 冗余完整正文与质量分，命中后直接返回，不回查 MySQL | 双库最终一致；同步窗口内可能短暂返回上一版经验，以高优停用清理和周期对账收敛 | **2.72 ms** | **3.33 ms** |
+
+测试使用 WSL 上 **240 条真实结构化经验、300 条查询，每组 900 次测量**，排除 Embedding 生成耗时，三组均返回完整 Top-4。新版较 MySQL 候选扫描平均耗时降低 **92.39%**，较旧版回表降低 **15.03%**。MySQL 组不是原生向量索引；这是存储读链路的串行微基准，不是高并发容量或 Spring Boot 全接口压测。设置与连接延迟对照见 [检索性能实验](backend/docs/memory-retrieval-benchmark.md)。
 
 完整设计见 [经验 RAG](https://github.com/Artoriazzz/RepoAgent/blob/full-stack-integration/backend/docs/memory-rag-design.md)、[任务准入与租约](https://github.com/Artoriazzz/RepoAgent/blob/full-stack-integration/backend/docs/repair-admission-quota-and-lease-design.md) 和 [后端接口](https://github.com/Artoriazzz/RepoAgent/blob/full-stack-integration/backend/README.md)。
 

@@ -180,11 +180,17 @@ A single task follows its dependency order, while multiple tasks can use differe
 
 ### Experience RAG with Versioning and Concurrent Updates
 
-- **MySQL stores authoritative experience and revisions**: Retrievals and proposals reference specific versions so their supporting knowledge can be traced.
-- **Qdrant retrieves vector candidates**: Scope filters narrow candidates, which are ranked using vector similarity and experience quality. Vector retrieval is enabled through configuration.
-- **TTL jitter and short-lived rebuild locks**: Spread cache expiration times and reduce simultaneous cache-miss requests for hot entries.
-- **Successful experience is merged through proposals**: Repair results produce observations and experience proposals; the maintenance workflow decides whether to add, update, or leave entries unchanged.
-- **Version checks and index reconciliation**: Stale proposals are reconsidered against the current revision. Background jobs populate and reconcile the vector index.
+**Concurrent memory service**: Qdrant provides scoped vector retrieval and historical-quality reranking, returning full memory content directly from its payload. In a fixed-size microbenchmark, this reduced average retrieval latency by approximately **92%** compared with loading candidates from MySQL. On the write side, repair tasks submit proposals for asynchronous merging. Base-revision checks, pessimistic row locks, and entity-level optimistic locking prevent concurrent overwrites. Memory changes and index-sync jobs commit in one MySQL transaction; background retries and periodic full reconciliation provide eventual consistency across both stores. Retrieved experience remains a hypothesis that the Coordinator must check against current source code.
+
+The project retains keyword retrieval for the non-Qdrant path and fallback. **The current Qdrant path ranks by vector similarity and quality, without keyword reranking.**
+
+| Approach | Read Path | Consistency Trade-off | Mean | P95 |
+| --- | --- | --- | ---: | ---: |
+| **MySQL candidate scan** | Load scoped vectors and content; compute cosine similarity in the application | Content comes from the primary store without replica lag | 35.75 ms | 39.96 ms |
+| **Previous Qdrant + MySQL lookup** | Retrieve candidate IDs from Qdrant, then batch-load content from MySQL | Primary-store state and revision checks reject stale hits; asynchronous indexing can still miss candidates | 3.20 ms | 3.89 ms |
+| **Current Qdrant payload read** | Retrieve full content and quality scores directly from Qdrant | Eventual consistency; older experience can briefly remain visible until priority removal or reconciliation | **2.72 ms** | **3.33 ms** |
+
+The WSL benchmark used **240 real structured memories, 300 queries, and 900 measurements per approach**, excluding embedding generation and returning full Top-4 content. Payload reads reduced mean latency by **92.39%** versus MySQL candidate scans and **15.03%** versus the previous lookup path. The MySQL group did not use a native vector index. These are serial storage-path measurements, not concurrent-capacity or full Spring Boot API benchmarks. See the [retrieval benchmark](backend/docs/memory-retrieval-benchmark.md) for settings and the connection-latency control experiment.
 
 See the designs for [experience RAG](https://github.com/Artoriazzz/RepoAgent/blob/full-stack-integration/backend/docs/memory-rag-design.md), [task admission and leases](https://github.com/Artoriazzz/RepoAgent/blob/full-stack-integration/backend/docs/repair-admission-quota-and-lease-design.md), and the [backend API](https://github.com/Artoriazzz/RepoAgent/blob/full-stack-integration/backend/README.md).
 
