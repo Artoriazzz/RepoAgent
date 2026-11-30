@@ -193,8 +193,7 @@ flowchart LR
 | **旧版 Qdrant + MySQL 回表** | Qdrant 召回候选 ID，再批量读取 MySQL 正文，增加一次数据库访问 | 由于直接回表查询，一致性较强 | 3.20 ms | 3.89 ms |
 | **新版 Qdrant Payload 直读** | Qdrant 冗余完整正文与质量分，命中后直接返回，不回查 MySQL | 双库最终一致，一致性较弱但速度最快，同步窗口内可能短暂返回上一版经验，以周期对账收敛 | **2.72 ms** | **3.33 ms** |
 
-测试使用 WSL 上 **240 条真实结构化经验、300 条查询，每组 900 次测量**，排除 Embedding 生成耗时，三组均返回完整 Top-4。新版较 MySQL 候选扫描平均耗时降低 **92.39%**，较旧版回表降低 **15.03%**。MySQL 组不是原生向量索引；这是存储读链路的串行微基准，不是高并发容量或 Spring Boot 全接口压测。设置与连接延迟对照见 [检索性能实验](backend/docs/memory-retrieval-benchmark.md)。
-
+测试使用**240 条真实结构化经验、300 条查询，每组 900 次测量**，排除 Embedding 生成耗时，三组均返回完整 Top-4。新版较 MySQL 候选扫描平均耗时降低 **92.39%**，较旧版回表降低 **15.03%**。
 完整设计见 [经验 RAG](https://github.com/Artoriazzz/RepoAgent/blob/full-stack-integration/backend/docs/memory-rag-design.md)、[任务准入与租约](https://github.com/Artoriazzz/RepoAgent/blob/full-stack-integration/backend/docs/repair-admission-quota-and-lease-design.md) 和 [后端接口](https://github.com/Artoriazzz/RepoAgent/blob/full-stack-integration/backend/README.md)。
 
 ## SWE-bench Lite 实验结果
