@@ -143,7 +143,29 @@ flowchart LR
 
 ### An Asynchronous, Stage-Based Pipeline
 
-Coordinator, Implement, validation, failure analysis, and experience curation are connected through separate stage queues. Each worker releases its role resources after finishing a stage; the next stage is consumed from its corresponding queue. Multiple tasks can therefore advance through different stages at the same time.
+The backend separates task context from reusable, stateless Agent pools. Each execution binds an isolated session, releases role resources when its stage finishes, and hands work to the next RabbitMQ stage queue.
+
+![RepoAgent stage queues and Agent pools: overlapping execution across tasks](docs/assets/agent-pool-pipeline.png)
+
+The design borrows from **CPU instruction pipelines**: different instructions occupy different stages concurrently. Here, repair tasks overlap analysis, code repair, validation, and experience curation. While task A is being validated, task B can be repaired and task C analyzed.
+
+- **Stage handoffs**: RabbitMQ buffers pending work; stage artifacts and persisted task state carry progress into the next stage.
+- **Resource reuse**: Idle instances in each role pool claim work. Sessions and worktrees remain isolated per task.
+- **Bottleneck-aware scheduling**: Pipelining improves multi-task throughput. Stage durations vary, and slow stages or model rate limits constrain overall progress; queue backlog helps guide concurrency allocation.
+
+**Experimental conditions**: All groups process the same 20 tasks, with 10 requiring one correction. Results are medians over three measured repetitions after one warmup. Real threads and blocking queues simulate fixed stage durations: analysis 12 seconds, initial repair 20 seconds, validation 15 seconds, failure analysis 14 seconds, corrective repair 18 seconds, and experience curation 10 seconds. Corrected tasks are validated again. The benchmark makes no real LLM, Docker, or network calls.
+
+| Execution strategy | Total workers | Total completion time (s) | Throughput (tasks/min) | Throughput vs. single instance |
+| --- | ---: | ---: | ---: | ---: |
+| Single sequential instance | 1 | 1610.81 | 0.74 | 1.00x |
+| Three complete instances in parallel | 3 | 587.27 | 2.04 | 2.74x |
+| Stage-based Agent pools | 18 | 227.09 | 5.28 | 7.09x |
+
+1. **Single sequential instance**: One complete RepoAgent finishes every stage of a task before claiming the next task.
+2. **Complete instances in parallel**: Three RepoAgent instances process separate tasks concurrently; each instance executes its own workflow sequentially.
+3. **Stage-based Agent pools**: Six roles cover analysis, initial repair, validation, failure analysis, corrective repair, and experience curation, with three workers per role. After completing a stage, a worker can claim another task for that stage while downstream work moves through its own queue.
+
+The stage-based pools improve throughput by approximately **158.6%** over three complete instances. These groups use 18 and 3 workers respectively, so the result combines stage overlap with additional resources and does not establish an equal-worker-count speedup. The full benchmark also includes a pipeline with one worker per role; see the [pipeline concurrency benchmark](https://github.com/Artoriazzz/RepoAgent/blob/full-stack-integration/docs/pipeline-concurrency-benchmark.md).
 
 | Design | Purpose |
 | --- | --- |
