@@ -1,0 +1,1678 @@
+{
+  "settings": {
+    "task_counts": [
+      1,
+      10,
+      50,
+      100
+    ],
+    "workers": 5,
+    "pipeline_total_workers": 30,
+    "stage_durations_seconds": {
+      "coordinator": 12.0,
+      "implement": 20.0,
+      "validation": 15.0,
+      "failure_review": 14.0,
+      "corrective_implement": 18.0,
+      "experience_memory": 10.0
+    },
+    "repetitions": 3,
+    "warmups": 1,
+    "retry_ratio": 0.5,
+    "seed": 42,
+    "engine_sha256": "8c77c9c501481fc07691623e93a472173f171928615f21cf83edf2195e1e7183",
+    "simulation_only": true
+  },
+  "runs": [
+    {
+      "experiment": "serial-5",
+      "label": "完整 RepoAgent",
+      "repetition": 1,
+      "task_count": 1,
+      "retry_task_count": 0,
+      "total_workers": 5,
+      "makespan_seconds": 57.00071565300004,
+      "throughput_tasks_per_minute": 1.0526183629914143,
+      "latency_p50_seconds": 57.00071565300004,
+      "latency_p95_seconds": 57.00071565300004,
+      "latency_p99_seconds": 57.00071565300004,
+      "queue_wait_average_seconds": 4.5884249999517124e-05,
+      "queue_wait_p95_seconds": 0.00015600644999835825,
+      "worker_utilization": 0.1999989191433948,
+      "max_queue_depth": 1,
+      "completed_tasks": 1,
+      "stage_executions": 4,
+      "stage_metrics": [
+        {
+          "stage": "coordinator",
+          "executions": 1,
+          "queue_wait_average_seconds": 0.0001835369999980685,
+          "queue_wait_p95_seconds": 0.0001835369999980685,
+          "execution_average_seconds": 12.000092523000035,
+          "execution_p95_seconds": 12.000092523000035
+        },
+        {
+          "stage": "implement",
+          "executions": 1,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 20.0000824089999,
+          "execution_p95_seconds": 20.0000824089999
+        },
+        {
+          "stage": "validation",
+          "executions": 1,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 15.000150692000034,
+          "execution_p95_seconds": 15.000150692000034
+        },
+        {
+          "stage": "experience_memory",
+          "executions": 1,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 10.000081980999994,
+          "execution_p95_seconds": 10.000081980999994
+        }
+      ]
+    },
+    {
+      "experiment": "pipeline-5",
+      "label": "每角色 Worker 池",
+      "repetition": 1,
+      "task_count": 1,
+      "retry_task_count": 0,
+      "total_workers": 30,
+      "makespan_seconds": 57.00285555100004,
+      "throughput_tasks_per_minute": 1.052578847498586,
+      "latency_p50_seconds": 57.00285555100004,
+      "latency_p95_seconds": 57.00285555100004,
+      "latency_p99_seconds": 57.00285555100004,
+      "queue_wait_average_seconds": 0.0006339702500213207,
+      "queue_wait_p95_seconds": 0.0019365524000420466,
+      "worker_utilization": 0.03333185043627752,
+      "max_queue_depth": 1,
+      "completed_tasks": 1,
+      "stage_executions": 4,
+      "stage_metrics": [
+        {
+          "stage": "coordinator",
+          "executions": 1,
+          "queue_wait_average_seconds": 0.002256467000051998,
+          "queue_wait_p95_seconds": 0.002256467000051998,
+          "execution_average_seconds": 12.000070487999892,
+          "execution_p95_seconds": 12.000070487999892
+        },
+        {
+          "stage": "implement",
+          "executions": 1,
+          "queue_wait_average_seconds": 7.618000006459624e-05,
+          "queue_wait_p95_seconds": 7.618000006459624e-05,
+          "execution_average_seconds": 20.000067726999987,
+          "execution_p95_seconds": 20.000067726999987
+        },
+        {
+          "stage": "validation",
+          "executions": 1,
+          "queue_wait_average_seconds": 0.00012370299998565315,
+          "queue_wait_p95_seconds": 0.00012370299998565315,
+          "execution_average_seconds": 15.000106296000013,
+          "execution_p95_seconds": 15.000106296000013
+        },
+        {
+          "stage": "experience_memory",
+          "executions": 1,
+          "queue_wait_average_seconds": 7.953099998303514e-05,
+          "queue_wait_p95_seconds": 7.953099998303514e-05,
+          "execution_average_seconds": 10.000075159000062,
+          "execution_p95_seconds": 10.000075159000062
+        }
+      ]
+    },
+    {
+      "experiment": "serial-5",
+      "label": "完整 RepoAgent",
+      "repetition": 2,
+      "task_count": 1,
+      "retry_task_count": 0,
+      "total_workers": 5,
+      "makespan_seconds": 57.000478902000054,
+      "throughput_tasks_per_minute": 1.0526227350327526,
+      "latency_p50_seconds": 57.000478902000054,
+      "latency_p95_seconds": 57.000478902000054,
+      "latency_p99_seconds": 57.000478902000054,
+      "queue_wait_average_seconds": 2.8549749998774132e-05,
+      "queue_wait_p95_seconds": 9.706914999583205e-05,
+      "worker_utilization": 0.1999992790586889,
+      "max_queue_depth": 1,
+      "completed_tasks": 1,
+      "stage_executions": 4,
+      "stage_metrics": [
+        {
+          "stage": "coordinator",
+          "executions": 1,
+          "queue_wait_average_seconds": 0.00011419899999509653,
+          "queue_wait_p95_seconds": 0.00011419899999509653,
+          "execution_average_seconds": 12.00006453900005,
+          "execution_p95_seconds": 12.00006453900005
+        },
+        {
+          "stage": "implement",
+          "executions": 1,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 20.00006569499999,
+          "execution_p95_seconds": 20.00006569499999
+        },
+        {
+          "stage": "validation",
+          "executions": 1,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 15.00006728400001,
+          "execution_p95_seconds": 15.00006728400001
+        },
+        {
+          "stage": "experience_memory",
+          "executions": 1,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 10.000075914000035,
+          "execution_p95_seconds": 10.000075914000035
+        }
+      ]
+    },
+    {
+      "experiment": "pipeline-5",
+      "label": "每角色 Worker 池",
+      "repetition": 2,
+      "task_count": 1,
+      "retry_task_count": 0,
+      "total_workers": 30,
+      "makespan_seconds": 57.00295452299997,
+      "throughput_tasks_per_minute": 1.052577019947111,
+      "latency_p50_seconds": 57.00295452299997,
+      "latency_p95_seconds": 57.00295452299997,
+      "latency_p99_seconds": 57.00295452299997,
+      "queue_wait_average_seconds": 0.0006827199999861477,
+      "queue_wait_p95_seconds": 0.002142693349958336,
+      "worker_utilization": 0.0333317364102599,
+      "max_queue_depth": 1,
+      "completed_tasks": 1,
+      "stage_executions": 4,
+      "stage_metrics": [
+        {
+          "stage": "coordinator",
+          "executions": 1,
+          "queue_wait_average_seconds": 0.0025034809999624485,
+          "queue_wait_p95_seconds": 0.0025034809999624485,
+          "execution_average_seconds": 12.000075149000054,
+          "execution_p95_seconds": 12.000075149000054
+        },
+        {
+          "stage": "implement",
+          "executions": 1,
+          "queue_wait_average_seconds": 9.82299999350289e-05,
+          "queue_wait_p95_seconds": 9.82299999350289e-05,
+          "execution_average_seconds": 20.000075396000057,
+          "execution_p95_seconds": 20.000075396000057
+        },
+        {
+          "stage": "validation",
+          "executions": 1,
+          "queue_wait_average_seconds": 6.059099996491568e-05,
+          "queue_wait_p95_seconds": 6.059099996491568e-05,
+          "execution_average_seconds": 15.000031329999956,
+          "execution_p95_seconds": 15.000031329999956
+        },
+        {
+          "stage": "experience_memory",
+          "executions": 1,
+          "queue_wait_average_seconds": 6.857800008219783e-05,
+          "queue_wait_p95_seconds": 6.857800008219783e-05,
+          "execution_average_seconds": 10.00004176799996,
+          "execution_p95_seconds": 10.00004176799996
+        }
+      ]
+    },
+    {
+      "experiment": "serial-5",
+      "label": "完整 RepoAgent",
+      "repetition": 3,
+      "task_count": 1,
+      "retry_task_count": 0,
+      "total_workers": 5,
+      "makespan_seconds": 57.00051242100005,
+      "throughput_tasks_per_minute": 1.0526221160407478,
+      "latency_p50_seconds": 57.00051242100005,
+      "latency_p95_seconds": 57.00051242100005,
+      "latency_p99_seconds": 57.00051242100005,
+      "queue_wait_average_seconds": 2.4337000013474608e-05,
+      "queue_wait_p95_seconds": 8.274580004581368e-05,
+      "worker_utilization": 0.1999993338831812,
+      "max_queue_depth": 1,
+      "completed_tasks": 1,
+      "stage_executions": 4,
+      "stage_metrics": [
+        {
+          "stage": "coordinator",
+          "executions": 1,
+          "queue_wait_average_seconds": 9.734800005389843e-05,
+          "queue_wait_p95_seconds": 9.734800005389843e-05,
+          "execution_average_seconds": 12.000066956999945,
+          "execution_p95_seconds": 12.000066956999945
+        },
+        {
+          "stage": "implement",
+          "executions": 1,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 20.000110489999997,
+          "execution_p95_seconds": 20.000110489999997
+        },
+        {
+          "stage": "validation",
+          "executions": 1,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 15.000074073000064,
+          "execution_p95_seconds": 15.000074073000064
+        },
+        {
+          "stage": "experience_memory",
+          "executions": 1,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 10.000071056000024,
+          "execution_p95_seconds": 10.000071056000024
+        }
+      ]
+    },
+    {
+      "experiment": "pipeline-5",
+      "label": "每角色 Worker 池",
+      "repetition": 3,
+      "task_count": 1,
+      "retry_task_count": 0,
+      "total_workers": 30,
+      "makespan_seconds": 57.00321330999998,
+      "throughput_tasks_per_minute": 1.0525722413875622,
+      "latency_p50_seconds": 57.00321330999998,
+      "latency_p95_seconds": 57.00321330999998,
+      "latency_p99_seconds": 57.00321330999998,
+      "queue_wait_average_seconds": 0.0007309870000540286,
+      "queue_wait_p95_seconds": 0.002319927750045281,
+      "worker_utilization": 0.03333162351861095,
+      "max_queue_depth": 1,
+      "completed_tasks": 1,
+      "stage_executions": 4,
+      "stage_metrics": [
+        {
+          "stage": "coordinator",
+          "executions": 1,
+          "queue_wait_average_seconds": 0.0027156270000432414,
+          "queue_wait_p95_seconds": 0.0027156270000432414,
+          "execution_average_seconds": 12.00008048299992,
+          "execution_p95_seconds": 12.00008048299992
+        },
+        {
+          "stage": "implement",
+          "executions": 1,
+          "queue_wait_average_seconds": 7.212400009848352e-05,
+          "queue_wait_p95_seconds": 7.212400009848352e-05,
+          "execution_average_seconds": 20.000061832999904,
+          "execution_p95_seconds": 20.000061832999904
+        },
+        {
+          "stage": "validation",
+          "executions": 1,
+          "queue_wait_average_seconds": 5.856500001755194e-05,
+          "queue_wait_p95_seconds": 5.856500001755194e-05,
+          "execution_average_seconds": 15.000075424999977,
+          "execution_p95_seconds": 15.000075424999977
+        },
+        {
+          "stage": "experience_memory",
+          "executions": 1,
+          "queue_wait_average_seconds": 7.763200005683757e-05,
+          "queue_wait_p95_seconds": 7.763200005683757e-05,
+          "execution_average_seconds": 10.000071620999961,
+          "execution_p95_seconds": 10.000071620999961
+        }
+      ]
+    },
+    {
+      "experiment": "serial-5",
+      "label": "完整 RepoAgent",
+      "repetition": 1,
+      "task_count": 10,
+      "retry_task_count": 5,
+      "total_workers": 5,
+      "makespan_seconds": 208.00146562399982,
+      "throughput_tasks_per_minute": 2.8845950589819798,
+      "latency_p50_seconds": 109.00084061099994,
+      "latency_p95_seconds": 208.00143516259988,
+      "latency_p99_seconds": 208.00145953171983,
+      "queue_wait_average_seconds": 6.8910050661818,
+      "queue_wait_p95_seconds": 57.00070529019986,
+      "worker_utilization": 0.7740361992527386,
+      "max_queue_depth": 10,
+      "completed_tasks": 10,
+      "stage_executions": 55,
+      "stage_metrics": [
+        {
+          "stage": "coordinator",
+          "executions": 10,
+          "queue_wait_average_seconds": 37.9005278639999,
+          "queue_wait_p95_seconds": 104.00088366439995,
+          "execution_average_seconds": 12.000061650099997,
+          "execution_p95_seconds": 12.000087866799959
+        },
+        {
+          "stage": "implement",
+          "executions": 10,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 20.00005221690003,
+          "execution_p95_seconds": 20.000069984600067
+        },
+        {
+          "stage": "validation",
+          "executions": 15,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 15.00004976919998,
+          "execution_p95_seconds": 15.000069812299989
+        },
+        {
+          "stage": "experience_memory",
+          "executions": 10,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 10.0000585129,
+          "execution_p95_seconds": 10.000086702499914
+        },
+        {
+          "stage": "failure_review",
+          "executions": 5,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 14.0001058544,
+          "execution_p95_seconds": 14.000174055200024
+        },
+        {
+          "stage": "corrective_implement",
+          "executions": 5,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 18.000063968799985,
+          "execution_p95_seconds": 18.000091915600024
+        }
+      ]
+    },
+    {
+      "experiment": "pipeline-5",
+      "label": "每角色 Worker 池",
+      "repetition": 1,
+      "task_count": 10,
+      "retry_task_count": 5,
+      "total_workers": 30,
+      "makespan_seconds": 124.00389129700011,
+      "throughput_tasks_per_minute": 4.838557836567788,
+      "latency_p50_seconds": 90.50355893900007,
+      "latency_p95_seconds": 124.00388412985009,
+      "latency_p99_seconds": 124.00388986357011,
+      "queue_wait_average_seconds": 1.8187501244363375,
+      "queue_wait_p95_seconds": 12.00282763590003,
+      "worker_utilization": 0.21639230099345447,
+      "max_queue_depth": 10,
+      "completed_tasks": 10,
+      "stage_executions": 55,
+      "stage_metrics": [
+        {
+          "stage": "coordinator",
+          "executions": 10,
+          "queue_wait_average_seconds": 6.002778076799996,
+          "queue_wait_p95_seconds": 12.002915841450022,
+          "execution_average_seconds": 12.000090169800046,
+          "execution_p95_seconds": 12.000190850000148
+        },
+        {
+          "stage": "implement",
+          "executions": 10,
+          "queue_wait_average_seconds": 4.00008745509997,
+          "queue_wait_p95_seconds": 8.000124676700079,
+          "execution_average_seconds": 20.00008251940003,
+          "execution_p95_seconds": 20.000134828850072
+        },
+        {
+          "stage": "validation",
+          "executions": 15,
+          "queue_wait_average_seconds": 7.159886660398721e-05,
+          "queue_wait_p95_seconds": 0.0001259172999652947,
+          "execution_average_seconds": 15.000092983066725,
+          "execution_p95_seconds": 15.000204184700056
+        },
+        {
+          "stage": "experience_memory",
+          "executions": 10,
+          "queue_wait_average_seconds": 7.378179998340784e-05,
+          "queue_wait_p95_seconds": 0.00012998350007364934,
+          "execution_average_seconds": 10.00005933609998,
+          "execution_p95_seconds": 10.000073184349981
+        },
+        {
+          "stage": "failure_review",
+          "executions": 5,
+          "queue_wait_average_seconds": 8.528480007043981e-05,
+          "queue_wait_p95_seconds": 0.00014025480013515334,
+          "execution_average_seconds": 14.000080683800025,
+          "execution_p95_seconds": 14.000103693400115
+        },
+        {
+          "stage": "corrective_implement",
+          "executions": 5,
+          "queue_wait_average_seconds": 7.265999993251171e-05,
+          "queue_wait_p95_seconds": 0.0001179992000288621,
+          "execution_average_seconds": 18.000100535800037,
+          "execution_p95_seconds": 18.000139214400043
+        }
+      ]
+    },
+    {
+      "experiment": "serial-5",
+      "label": "完整 RepoAgent",
+      "repetition": 2,
+      "task_count": 10,
+      "retry_task_count": 5,
+      "total_workers": 5,
+      "makespan_seconds": 208.00152139399984,
+      "throughput_tasks_per_minute": 2.884594285555586,
+      "latency_p50_seconds": 109.00093727399997,
+      "latency_p95_seconds": 208.00150761859993,
+      "latency_p99_seconds": 208.00151863891986,
+      "queue_wait_average_seconds": 6.891018131090894,
+      "queue_wait_p95_seconds": 57.00076693599988,
+      "worker_utilization": 0.7740360030686021,
+      "max_queue_depth": 10,
+      "completed_tasks": 10,
+      "stage_executions": 55,
+      "stage_metrics": [
+        {
+          "stage": "coordinator",
+          "executions": 10,
+          "queue_wait_average_seconds": 37.900599720999914,
+          "queue_wait_p95_seconds": 104.00088556619995,
+          "execution_average_seconds": 12.000064245199997,
+          "execution_p95_seconds": 12.00010224384988
+        },
+        {
+          "stage": "implement",
+          "executions": 10,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 20.000062561900016,
+          "execution_p95_seconds": 20.000089003850064
+        },
+        {
+          "stage": "validation",
+          "executions": 15,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 15.000059873133342,
+          "execution_p95_seconds": 15.000111220499956
+        },
+        {
+          "stage": "experience_memory",
+          "executions": 10,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 10.000061432999974,
+          "execution_p95_seconds": 10.000104533299986
+        },
+        {
+          "stage": "failure_review",
+          "executions": 5,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 14.000047366599983,
+          "execution_p95_seconds": 14.000062707199959
+        },
+        {
+          "stage": "corrective_implement",
+          "executions": 5,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 18.00006278579999,
+          "execution_p95_seconds": 18.000084474999994
+        }
+      ]
+    },
+    {
+      "experiment": "pipeline-5",
+      "label": "每角色 Worker 池",
+      "repetition": 2,
+      "task_count": 10,
+      "retry_task_count": 5,
+      "total_workers": 30,
+      "makespan_seconds": 124.00443133099998,
+      "throughput_tasks_per_minute": 4.8385367648551565,
+      "latency_p50_seconds": 90.50402082800008,
+      "latency_p95_seconds": 124.00441583119998,
+      "latency_p99_seconds": 124.00442823103998,
+      "queue_wait_average_seconds": 1.8188288264727361,
+      "queue_wait_p95_seconds": 12.003179882100039,
+      "worker_utilization": 0.21639147632561417,
+      "max_queue_depth": 10,
+      "completed_tasks": 10,
+      "stage_executions": 55,
+      "stage_metrics": [
+        {
+          "stage": "coordinator",
+          "executions": 10,
+          "queue_wait_average_seconds": 6.003124133400047,
+          "queue_wait_p95_seconds": 12.003302795249976,
+          "execution_average_seconds": 12.000103540999977,
+          "execution_p95_seconds": 12.000253803399891
+        },
+        {
+          "stage": "implement",
+          "executions": 10,
+          "queue_wait_average_seconds": 4.000140665100003,
+          "queue_wait_p95_seconds": 8.00020074899994,
+          "execution_average_seconds": 20.000108507599997,
+          "execution_p95_seconds": 20.000217947750023
+        },
+        {
+          "stage": "validation",
+          "executions": 15,
+          "queue_wait_average_seconds": 8.206900000307845e-05,
+          "queue_wait_p95_seconds": 0.00013359379997837095,
+          "execution_average_seconds": 15.000105316800015,
+          "execution_p95_seconds": 15.000168074299996
+        },
+        {
+          "stage": "experience_memory",
+          "executions": 10,
+          "queue_wait_average_seconds": 9.385169996676269e-05,
+          "queue_wait_p95_seconds": 0.0001889014998823769,
+          "execution_average_seconds": 10.000059642199995,
+          "execution_p95_seconds": 10.000078244349925
+        },
+        {
+          "stage": "failure_review",
+          "executions": 5,
+          "queue_wait_average_seconds": 7.323700001506949e-05,
+          "queue_wait_p95_seconds": 0.0001449002000299515,
+          "execution_average_seconds": 14.000093547799953,
+          "execution_p95_seconds": 14.000152815199954
+        },
+        {
+          "stage": "corrective_implement",
+          "executions": 5,
+          "queue_wait_average_seconds": 8.034680004129769e-05,
+          "queue_wait_p95_seconds": 0.00011799220001194045,
+          "execution_average_seconds": 18.000058920000036,
+          "execution_p95_seconds": 18.00010098620014
+        }
+      ]
+    },
+    {
+      "experiment": "serial-5",
+      "label": "完整 RepoAgent",
+      "repetition": 3,
+      "task_count": 10,
+      "retry_task_count": 5,
+      "total_workers": 5,
+      "makespan_seconds": 208.00151671999993,
+      "throughput_tasks_per_minute": 2.8845943503752745,
+      "latency_p50_seconds": 109.00092570950005,
+      "latency_p95_seconds": 208.00149669679988,
+      "latency_p99_seconds": 208.00151271535992,
+      "queue_wait_average_seconds": 6.891003673018188,
+      "queue_wait_p95_seconds": 57.00065765690006,
+      "worker_utilization": 0.7740364961431038,
+      "max_queue_depth": 10,
+      "completed_tasks": 10,
+      "stage_executions": 55,
+      "stage_metrics": [
+        {
+          "stage": "coordinator",
+          "executions": 10,
+          "queue_wait_average_seconds": 37.90052020160003,
+          "queue_wait_p95_seconds": 104.00086534115013,
+          "execution_average_seconds": 12.000054427500027,
+          "execution_p95_seconds": 12.000069542050074
+        },
+        {
+          "stage": "implement",
+          "executions": 10,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 20.000064036699975,
+          "execution_p95_seconds": 20.00009315975001
+        },
+        {
+          "stage": "validation",
+          "executions": 15,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 15.000070268399972,
+          "execution_p95_seconds": 15.000126814800023
+        },
+        {
+          "stage": "experience_memory",
+          "executions": 10,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 10.000086722100036,
+          "execution_p95_seconds": 10.00014701255003
+        },
+        {
+          "stage": "failure_review",
+          "executions": 5,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 14.000065133600037,
+          "execution_p95_seconds": 14.000090658199998
+        },
+        {
+          "stage": "corrective_implement",
+          "executions": 5,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 18.000078882999922,
+          "execution_p95_seconds": 18.000118728599954
+        }
+      ]
+    },
+    {
+      "experiment": "pipeline-5",
+      "label": "每角色 Worker 池",
+      "repetition": 3,
+      "task_count": 10,
+      "retry_task_count": 5,
+      "total_workers": 30,
+      "makespan_seconds": 124.00414634399976,
+      "throughput_tasks_per_minute": 4.838547884806534,
+      "latency_p50_seconds": 90.5038206365,
+      "latency_p95_seconds": 124.00413937754976,
+      "latency_p99_seconds": 124.00414495070976,
+      "queue_wait_average_seconds": 1.818800732199923,
+      "queue_wait_p95_seconds": 12.003044037099745,
+      "worker_utilization": 0.21639192498795956,
+      "max_queue_depth": 10,
+      "completed_tasks": 10,
+      "stage_executions": 55,
+      "stage_metrics": [
+        {
+          "stage": "coordinator",
+          "executions": 10,
+          "queue_wait_average_seconds": 6.002993766799773,
+          "queue_wait_p95_seconds": 12.00313004739969,
+          "execution_average_seconds": 12.000101292100089,
+          "execution_p95_seconds": 12.000176430099987
+        },
+        {
+          "stage": "implement",
+          "executions": 10,
+          "queue_wait_average_seconds": 4.00015984129991,
+          "queue_wait_p95_seconds": 8.00021750850019,
+          "execution_average_seconds": 20.00010512620015,
+          "execution_p95_seconds": 20.00019939090014
+        },
+        {
+          "stage": "validation",
+          "executions": 15,
+          "queue_wait_average_seconds": 7.312046670146325e-05,
+          "queue_wait_p95_seconds": 0.0001333583000359795,
+          "execution_average_seconds": 15.00008774433333,
+          "execution_p95_seconds": 15.00018168929987
+        },
+        {
+          "stage": "experience_memory",
+          "executions": 10,
+          "queue_wait_average_seconds": 7.00248999237374e-05,
+          "queue_wait_p95_seconds": 0.00011654414981876471,
+          "execution_average_seconds": 10.000074178100022,
+          "execution_p95_seconds": 10.000115369200035
+        },
+        {
+          "stage": "failure_review",
+          "executions": 5,
+          "queue_wait_average_seconds": 7.938079997984459e-05,
+          "queue_wait_p95_seconds": 0.00015454419999514358,
+          "execution_average_seconds": 14.000075609800025,
+          "execution_p95_seconds": 14.000110020000012
+        },
+        {
+          "stage": "corrective_implement",
+          "executions": 5,
+          "queue_wait_average_seconds": 6.20459998572187e-05,
+          "queue_wait_p95_seconds": 7.691939972573892e-05,
+          "execution_average_seconds": 18.000075567600014,
+          "execution_p95_seconds": 18.00013824480002
+        }
+      ]
+    },
+    {
+      "experiment": "serial-5",
+      "label": "完整 RepoAgent",
+      "repetition": 1,
+      "task_count": 50,
+      "retry_task_count": 25,
+      "total_workers": 5,
+      "makespan_seconds": 852.005714724,
+      "throughput_tasks_per_minute": 3.52110314303681,
+      "latency_p50_seconds": 426.0028625534999,
+      "latency_p95_seconds": 800.50507314105,
+      "latency_p99_seconds": 833.8757077473797,
+      "queue_wait_average_seconds": 65.30226749631636,
+      "queue_wait_p95_seconds": 530.0035830367998,
+      "worker_utilization": 0.9448340397314977,
+      "max_queue_depth": 50,
+      "completed_tasks": 50,
+      "stage_executions": 275,
+      "stage_metrics": [
+        {
+          "stage": "coordinator",
+          "executions": 50,
+          "queue_wait_average_seconds": 359.16247122974,
+          "queue_wait_p95_seconds": 702.0045646331498,
+          "execution_average_seconds": 12.00006889291999,
+          "execution_p95_seconds": 12.000157407899996
+        },
+        {
+          "stage": "implement",
+          "executions": 50,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 20.00007522459994,
+          "execution_p95_seconds": 20.000136462100112
+        },
+        {
+          "stage": "validation",
+          "executions": 75,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 15.00006207581333,
+          "execution_p95_seconds": 15.000117286399746
+        },
+        {
+          "stage": "experience_memory",
+          "executions": 50,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 10.000090977399978,
+          "execution_p95_seconds": 10.000177968950016
+        },
+        {
+          "stage": "failure_review",
+          "executions": 25,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 14.000062742879981,
+          "execution_p95_seconds": 14.000091174000136
+        },
+        {
+          "stage": "corrective_implement",
+          "executions": 25,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 18.00008110324001,
+          "execution_p95_seconds": 18.00011911240017
+        }
+      ]
+    },
+    {
+      "experiment": "pipeline-5",
+      "label": "每角色 Worker 池",
+      "repetition": 1,
+      "task_count": 50,
+      "retry_task_count": 25,
+      "total_workers": 30,
+      "makespan_seconds": 297.00577265099946,
+      "throughput_tasks_per_minute": 10.100813776186058,
+      "latency_p50_seconds": 182.00438389849978,
+      "latency_p95_seconds": 294.0055356461001,
+      "latency_p99_seconds": 297.0055473073499,
+      "queue_wait_average_seconds": 18.543242339770877,
+      "queue_wait_p95_seconds": 84.0038606037997,
+      "worker_utilization": 0.45174216128056544,
+      "max_queue_depth": 50,
+      "completed_tasks": 50,
+      "stage_executions": 275,
+      "stage_metrics": [
+        {
+          "stage": "coordinator",
+          "executions": 50,
+          "queue_wait_average_seconds": 54.004025008159914,
+          "queue_wait_p95_seconds": 108.00408692924984,
+          "execution_average_seconds": 12.000181921739967,
+          "execution_p95_seconds": 12.00050309795015
+        },
+        {
+          "stage": "implement",
+          "executions": 50,
+          "queue_wait_average_seconds": 35.99934540702003,
+          "queue_wait_p95_seconds": 71.99930047434968,
+          "execution_average_seconds": 20.00009805485999,
+          "execution_p95_seconds": 20.00018550254981
+        },
+        {
+          "stage": "validation",
+          "executions": 75,
+          "queue_wait_average_seconds": 7.910125825426585,
+          "queue_wait_p95_seconds": 20.000745720099985,
+          "execution_average_seconds": 15.000689856266678,
+          "execution_p95_seconds": 15.000353437400554
+        },
+        {
+          "stage": "experience_memory",
+          "executions": 50,
+          "queue_wait_average_seconds": 6.72481800756941e-05,
+          "queue_wait_p95_seconds": 0.00011183090005033589,
+          "execution_average_seconds": 10.000177978159973,
+          "execution_p95_seconds": 10.001033543700169
+        },
+        {
+          "stage": "failure_review",
+          "executions": 25,
+          "queue_wait_average_seconds": 8.343091983988416e-05,
+          "queue_wait_p95_seconds": 0.00026044959977298285,
+          "execution_average_seconds": 14.000103285360128,
+          "execution_p95_seconds": 14.000177362200157
+        },
+        {
+          "stage": "corrective_implement",
+          "executions": 25,
+          "queue_wait_average_seconds": 0.23832950356001675,
+          "queue_wait_p95_seconds": 2.3751938742003427,
+          "execution_average_seconds": 18.00094681652008,
+          "execution_p95_seconds": 18.007933678800146
+        }
+      ]
+    },
+    {
+      "experiment": "serial-5",
+      "label": "完整 RepoAgent",
+      "repetition": 2,
+      "task_count": 50,
+      "retry_task_count": 25,
+      "total_workers": 5,
+      "makespan_seconds": 852.0058567680007,
+      "throughput_tasks_per_minute": 3.5211025560084774,
+      "latency_p50_seconds": 426.0194371340003,
+      "latency_p95_seconds": 800.5136420670003,
+      "latency_p99_seconds": 833.8758085838506,
+      "queue_wait_average_seconds": 65.30326253595281,
+      "queue_wait_p95_seconds": 530.0039993393004,
+      "worker_utilization": 0.9448418304157293,
+      "max_queue_depth": 50,
+      "completed_tasks": 50,
+      "stage_executions": 275,
+      "stage_metrics": [
+        {
+          "stage": "coordinator",
+          "executions": 50,
+          "queue_wait_average_seconds": 359.1679439477404,
+          "queue_wait_p95_seconds": 702.0051526087003,
+          "execution_average_seconds": 12.000070952499936,
+          "execution_p95_seconds": 12.000124037249908
+        },
+        {
+          "stage": "implement",
+          "executions": 50,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 20.000071250120055,
+          "execution_p95_seconds": 20.000121406800098
+        },
+        {
+          "stage": "validation",
+          "executions": 75,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 15.000073887693373,
+          "execution_p95_seconds": 15.00013980120002
+        },
+        {
+          "stage": "experience_memory",
+          "executions": 50,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 10.000094684200013,
+          "execution_p95_seconds": 10.00014461225005
+        },
+        {
+          "stage": "failure_review",
+          "executions": 25,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 14.001389613719802,
+          "execution_p95_seconds": 14.011031390199786
+        },
+        {
+          "stage": "corrective_implement",
+          "executions": 25,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 18.00006959627997,
+          "execution_p95_seconds": 18.00012059460023
+        }
+      ]
+    },
+    {
+      "experiment": "pipeline-5",
+      "label": "每角色 Worker 池",
+      "repetition": 2,
+      "task_count": 50,
+      "retry_task_count": 25,
+      "total_workers": 30,
+      "makespan_seconds": 297.0051833389998,
+      "throughput_tasks_per_minute": 10.100833818027409,
+      "latency_p50_seconds": 182.00392066999984,
+      "latency_p95_seconds": 294.0049694158,
+      "latency_p99_seconds": 297.00516836459997,
+      "queue_wait_average_seconds": 18.560670384167185,
+      "queue_wait_p95_seconds": 84.00346945639986,
+      "worker_utilization": 0.45173422098685334,
+      "max_queue_depth": 50,
+      "completed_tasks": 50,
+      "stage_executions": 275,
+      "stage_metrics": [
+        {
+          "stage": "coordinator",
+          "executions": 50,
+          "queue_wait_average_seconds": 54.00322825027981,
+          "queue_wait_p95_seconds": 108.00374178839948,
+          "execution_average_seconds": 12.000098345320076,
+          "execution_p95_seconds": 12.00023409230007
+        },
+        {
+          "stage": "implement",
+          "executions": 50,
+          "queue_wait_average_seconds": 36.00006621437993,
+          "queue_wait_p95_seconds": 71.99992783545058,
+          "execution_average_seconds": 20.00007405632001,
+          "execution_p95_seconds": 20.0001532838
+        },
+        {
+          "stage": "validation",
+          "executions": 75,
+          "queue_wait_average_seconds": 7.973497836413274,
+          "queue_wait_p95_seconds": 20.00031695799953,
+          "execution_average_seconds": 15.000077470200122,
+          "execution_p95_seconds": 15.000139821400534
+        },
+        {
+          "stage": "experience_memory",
+          "executions": 50,
+          "queue_wait_average_seconds": 7.744037984593887e-05,
+          "queue_wait_p95_seconds": 0.0001870833999419119,
+          "execution_average_seconds": 10.000068217520093,
+          "execution_p95_seconds": 10.000092835200576
+        },
+        {
+          "stage": "failure_review",
+          "executions": 25,
+          "queue_wait_average_seconds": 5.616192003799369e-05,
+          "queue_wait_p95_seconds": 0.00012669560001086214,
+          "execution_average_seconds": 14.000091832439976,
+          "execution_p95_seconds": 14.000198847799947
+        },
+        {
+          "stage": "corrective_implement",
+          "executions": 25,
+          "queue_wait_average_seconds": 0.24008074460001808,
+          "queue_wait_p95_seconds": 2.400080146000075,
+          "execution_average_seconds": 18.000080668280063,
+          "execution_p95_seconds": 18.000162109400115
+        }
+      ]
+    },
+    {
+      "experiment": "serial-5",
+      "label": "完整 RepoAgent",
+      "repetition": 3,
+      "task_count": 50,
+      "retry_task_count": 25,
+      "total_workers": 5,
+      "makespan_seconds": 852.0053399230001,
+      "throughput_tasks_per_minute": 3.521104691985997,
+      "latency_p50_seconds": 426.0030732844998,
+      "latency_p95_seconds": 800.50504496885,
+      "latency_p99_seconds": 833.8753474935002,
+      "queue_wait_average_seconds": 65.30228661833817,
+      "queue_wait_p95_seconds": 530.0035648706998,
+      "worker_utilization": 0.9448342083770856,
+      "max_queue_depth": 50,
+      "completed_tasks": 50,
+      "stage_executions": 275,
+      "stage_metrics": [
+        {
+          "stage": "coordinator",
+          "executions": 50,
+          "queue_wait_average_seconds": 359.16257640085996,
+          "queue_wait_p95_seconds": 702.0046712522499,
+          "execution_average_seconds": 12.000058584639937,
+          "execution_p95_seconds": 12.00008328364961
+        },
+        {
+          "stage": "implement",
+          "executions": 50,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 20.00007218427998,
+          "execution_p95_seconds": 20.00011920234988
+        },
+        {
+          "stage": "validation",
+          "executions": 75,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 15.00006598006661,
+          "execution_p95_seconds": 15.00011587759982
+        },
+        {
+          "stage": "experience_memory",
+          "executions": 50,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 10.000084477459986,
+          "execution_p95_seconds": 10.000192711599903
+        },
+        {
+          "stage": "failure_review",
+          "executions": 25,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 14.000066938239906,
+          "execution_p95_seconds": 14.00009253520002
+        },
+        {
+          "stage": "corrective_implement",
+          "executions": 25,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 18.000062804639967,
+          "execution_p95_seconds": 18.00008679319999
+        }
+      ]
+    },
+    {
+      "experiment": "pipeline-5",
+      "label": "每角色 Worker 池",
+      "repetition": 3,
+      "task_count": 50,
+      "retry_task_count": 25,
+      "total_workers": 30,
+      "makespan_seconds": 297.0059009839997,
+      "throughput_tasks_per_minute": 10.10080941173494,
+      "latency_p50_seconds": 182.00492577099976,
+      "latency_p95_seconds": 294.0060969180503,
+      "latency_p99_seconds": 295.53602935027965,
+      "queue_wait_average_seconds": 18.549926958407237,
+      "queue_wait_p95_seconds": 84.00409805189975,
+      "worker_utilization": 0.451733161841212,
+      "max_queue_depth": 50,
+      "completed_tasks": 50,
+      "stage_executions": 275,
+      "stage_metrics": [
+        {
+          "stage": "coordinator",
+          "executions": 50,
+          "queue_wait_average_seconds": 54.00394412529991,
+          "queue_wait_p95_seconds": 108.00435214655026,
+          "execution_average_seconds": 12.000083258560025,
+          "execution_p95_seconds": 12.000199924750405
+        },
+        {
+          "stage": "implement",
+          "executions": 50,
+          "queue_wait_average_seconds": 36.00027470023995,
+          "queue_wait_p95_seconds": 72.00040272055007,
+          "execution_average_seconds": 20.00010514318006,
+          "execution_p95_seconds": 20.000237260899667
+        },
+        {
+          "stage": "validation",
+          "executions": 75,
+          "queue_wait_average_seconds": 7.9735066462933055,
+          "queue_wait_p95_seconds": 20.00025528349979,
+          "execution_average_seconds": 15.000080868146675,
+          "execution_p95_seconds": 15.000144720200206
+        },
+        {
+          "stage": "experience_memory",
+          "executions": 50,
+          "queue_wait_average_seconds": 5.931839998083888e-05,
+          "queue_wait_p95_seconds": 0.00011151749977216236,
+          "execution_average_seconds": 10.000068436279962,
+          "execution_p95_seconds": 10.000153055350074
+        },
+        {
+          "stage": "failure_review",
+          "executions": 25,
+          "queue_wait_average_seconds": 6.411543996364344e-05,
+          "queue_wait_p95_seconds": 0.00013605839994852432,
+          "execution_average_seconds": 14.000073464840062,
+          "execution_p95_seconds": 14.00011514199996
+        },
+        {
+          "stage": "corrective_implement",
+          "executions": 25,
+          "queue_wait_average_seconds": 0.12005620028005069,
+          "queue_wait_p95_seconds": 0.00012026839995087362,
+          "execution_average_seconds": 18.000067939079962,
+          "execution_p95_seconds": 18.00012183639992
+        }
+      ]
+    },
+    {
+      "experiment": "serial-5",
+      "label": "完整 RepoAgent",
+      "repetition": 1,
+      "task_count": 100,
+      "retry_task_count": 50,
+      "total_workers": 5,
+      "makespan_seconds": 1647.0085258729996,
+      "throughput_tasks_per_minute": 3.642968391326141,
+      "latency_p50_seconds": 857.0047465219996,
+      "latency_p95_seconds": 1563.0081923441,
+      "latency_p99_seconds": 1630.1787038393595,
+      "queue_wait_average_seconds": 138.70985894464536,
+      "queue_wait_p95_seconds": 1139.0061761471977,
+      "worker_utilization": 0.9775336387422865,
+      "max_queue_depth": 100,
+      "completed_tasks": 100,
+      "stage_executions": 550,
+      "stage_metrics": [
+        {
+          "stage": "coordinator",
+          "executions": 100,
+          "queue_wait_average_seconds": 762.9042241955494,
+          "queue_wait_p95_seconds": 1460.3577533685489,
+          "execution_average_seconds": 12.000053866760027,
+          "execution_p95_seconds": 12.000080743250692
+        },
+        {
+          "stage": "implement",
+          "executions": 100,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 20.000054857230044,
+          "execution_p95_seconds": 20.00008748250002
+        },
+        {
+          "stage": "validation",
+          "executions": 150,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 15.000057961286645,
+          "execution_p95_seconds": 15.000106939350644
+        },
+        {
+          "stage": "experience_memory",
+          "executions": 100,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 10.00006134895022,
+          "execution_p95_seconds": 10.00010560240089
+        },
+        {
+          "stage": "failure_review",
+          "executions": 50,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 14.00005559983998,
+          "execution_p95_seconds": 14.000080542699743
+        },
+        {
+          "stage": "corrective_implement",
+          "executions": 50,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 18.000054104039773,
+          "execution_p95_seconds": 18.000078633549037
+        }
+      ]
+    },
+    {
+      "experiment": "pipeline-5",
+      "label": "每角色 Worker 池",
+      "repetition": 1,
+      "task_count": 100,
+      "retry_task_count": 50,
+      "total_workers": 30,
+      "makespan_seconds": 522.0060474080001,
+      "throughput_tasks_per_minute": 11.494119713349601,
+      "latency_p50_seconds": 307.0046608675002,
+      "latency_p95_seconds": 504.00608034780026,
+      "latency_p99_seconds": 519.0360780376099,
+      "queue_wait_average_seconds": 39.431681017205435,
+      "queue_wait_p95_seconds": 168.0038534087499,
+      "worker_utilization": 0.5140449473779178,
+      "max_queue_depth": 100,
+      "completed_tasks": 100,
+      "stage_executions": 550,
+      "stage_metrics": [
+        {
+          "stage": "coordinator",
+          "executions": 100,
+          "queue_wait_average_seconds": 114.00357649724998,
+          "queue_wait_p95_seconds": 216.6047011360493,
+          "execution_average_seconds": 12.000081006059954,
+          "execution_p95_seconds": 12.000230183200348
+        },
+        {
+          "stage": "implement",
+          "executions": 100,
+          "queue_wait_average_seconds": 76.00017601029005,
+          "queue_wait_p95_seconds": 144.40012930950076,
+          "execution_average_seconds": 20.00007616963998,
+          "execution_p95_seconds": 20.000178061651695
+        },
+        {
+          "stage": "validation",
+          "executions": 150,
+          "queue_wait_average_seconds": 17.893579292860025,
+          "queue_wait_p95_seconds": 40.0003728138503,
+          "execution_average_seconds": 15.000061660146748,
+          "execution_p95_seconds": 15.000109413450446
+        },
+        {
+          "stage": "experience_memory",
+          "executions": 100,
+          "queue_wait_average_seconds": 6.23050200556463e-05,
+          "queue_wait_p95_seconds": 0.0001077895492016978,
+          "execution_average_seconds": 10.000062791179936,
+          "execution_p95_seconds": 10.000116990298556
+        },
+        {
+          "stage": "failure_review",
+          "executions": 50,
+          "queue_wait_average_seconds": 5.7767979633354117e-05,
+          "queue_wait_p95_seconds": 0.00012137709954913589,
+          "execution_average_seconds": 14.000057077960264,
+          "execution_p95_seconds": 14.000093399550497
+        },
+        {
+          "stage": "corrective_implement",
+          "executions": 50,
+          "queue_wait_average_seconds": 0.06006591757988645,
+          "queue_wait_p95_seconds": 0.00013537579943658775,
+          "execution_average_seconds": 18.00006071031992,
+          "execution_p95_seconds": 18.000097278450085
+        }
+      ]
+    },
+    {
+      "experiment": "serial-5",
+      "label": "完整 RepoAgent",
+      "repetition": 2,
+      "task_count": 100,
+      "retry_task_count": 50,
+      "total_workers": 5,
+      "makespan_seconds": 1647.0087448070008,
+      "throughput_tasks_per_minute": 3.6429679070727037,
+      "latency_p50_seconds": 857.0047163994996,
+      "latency_p95_seconds": 1563.0082497578492,
+      "latency_p99_seconds": 1630.1789221506497,
+      "queue_wait_average_seconds": 138.70986902140365,
+      "queue_wait_p95_seconds": 1139.0062040906976,
+      "worker_utilization": 0.9775336377265301,
+      "max_queue_depth": 100,
+      "completed_tasks": 100,
+      "stage_executions": 550,
+      "stage_metrics": [
+        {
+          "stage": "coordinator",
+          "executions": 100,
+          "queue_wait_average_seconds": 762.90427961772,
+          "queue_wait_p95_seconds": 1460.3578305803496,
+          "execution_average_seconds": 12.000052759359823,
+          "execution_p95_seconds": 12.000101758599794
+        },
+        {
+          "stage": "implement",
+          "executions": 100,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 20.00005521454999,
+          "execution_p95_seconds": 20.00008749865101
+        },
+        {
+          "stage": "validation",
+          "executions": 150,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 15.000062576633306,
+          "execution_p95_seconds": 15.000120065850842
+        },
+        {
+          "stage": "experience_memory",
+          "executions": 100,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 10.000059694749925,
+          "execution_p95_seconds": 10.000126607399306
+        },
+        {
+          "stage": "failure_review",
+          "executions": 50,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 14.000061862739967,
+          "execution_p95_seconds": 14.000121136850794
+        },
+        {
+          "stage": "corrective_implement",
+          "executions": 50,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 18.000060037900003,
+          "execution_p95_seconds": 18.000083979949615
+        }
+      ]
+    },
+    {
+      "experiment": "pipeline-5",
+      "label": "每角色 Worker 池",
+      "repetition": 2,
+      "task_count": 100,
+      "retry_task_count": 50,
+      "total_workers": 30,
+      "makespan_seconds": 524.0060980919989,
+      "throughput_tasks_per_minute": 11.45024842620551,
+      "latency_p50_seconds": 307.0046978069995,
+      "latency_p95_seconds": 504.0064118797989,
+      "latency_p99_seconds": 519.0916745468697,
+      "queue_wait_average_seconds": 39.36360096198709,
+      "queue_wait_p95_seconds": 168.00418903119854,
+      "worker_utilization": 0.512106446259627,
+      "max_queue_depth": 100,
+      "completed_tasks": 100,
+      "stage_executions": 550,
+      "stage_metrics": [
+        {
+          "stage": "coordinator",
+          "executions": 100,
+          "queue_wait_average_seconds": 114.00372406092922,
+          "queue_wait_p95_seconds": 216.6045818765984,
+          "execution_average_seconds": 12.000087984349957,
+          "execution_p95_seconds": 12.000199331600106
+        },
+        {
+          "stage": "implement",
+          "executions": 100,
+          "queue_wait_average_seconds": 76.00137535864998,
+          "queue_wait_p95_seconds": 144.40007764174877,
+          "execution_average_seconds": 20.001445626679978,
+          "execution_p95_seconds": 20.00036889070079
+        },
+        {
+          "stage": "validation",
+          "executions": 150,
+          "queue_wait_average_seconds": 17.663056231500015,
+          "queue_wait_p95_seconds": 39.90328120039967,
+          "execution_average_seconds": 15.00109648747343,
+          "execution_p95_seconds": 15.000149980849619
+        },
+        {
+          "stage": "experience_memory",
+          "executions": 100,
+          "queue_wait_average_seconds": 5.65334898965375e-05,
+          "queue_wait_p95_seconds": 0.00010098359980474925,
+          "execution_average_seconds": 10.000364464429985,
+          "execution_p95_seconds": 10.000147804249991
+        },
+        {
+          "stage": "failure_review",
+          "executions": 50,
+          "queue_wait_average_seconds": 6.450933989981422e-05,
+          "queue_wait_p95_seconds": 0.00012155779977547354,
+          "execution_average_seconds": 14.000103026880025,
+          "execution_p95_seconds": 14.000100264100457
+        },
+        {
+          "stage": "corrective_implement",
+          "executions": 50,
+          "queue_wait_average_seconds": 6.547187986143399e-05,
+          "queue_wait_p95_seconds": 9.91301996691618e-05,
+          "execution_average_seconds": 18.000951787140075,
+          "execution_p95_seconds": 18.000121137249426
+        }
+      ]
+    },
+    {
+      "experiment": "serial-5",
+      "label": "完整 RepoAgent",
+      "repetition": 3,
+      "task_count": 100,
+      "retry_task_count": 50,
+      "total_workers": 5,
+      "makespan_seconds": 1647.017327296,
+      "throughput_tasks_per_minute": 3.6429489238285875,
+      "latency_p50_seconds": 857.0045326550007,
+      "latency_p95_seconds": 1563.0230097552499,
+      "latency_p99_seconds": 1630.1789889170498,
+      "queue_wait_average_seconds": 138.7104381672946,
+      "queue_wait_p95_seconds": 1139.013555927499,
+      "worker_utilization": 0.9775336858756983,
+      "max_queue_depth": 100,
+      "completed_tasks": 100,
+      "stage_executions": 550,
+      "stage_metrics": [
+        {
+          "stage": "coordinator",
+          "executions": 100,
+          "queue_wait_average_seconds": 762.9074099201202,
+          "queue_wait_p95_seconds": 1460.3718632888501,
+          "execution_average_seconds": 12.000051239039912,
+          "execution_p95_seconds": 12.000075597949854
+        },
+        {
+          "stage": "implement",
+          "executions": 100,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 20.000055179460013,
+          "execution_p95_seconds": 20.000079829550394
+        },
+        {
+          "stage": "validation",
+          "executions": 150,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 15.000157721426634,
+          "execution_p95_seconds": 15.000101943500159
+        },
+        {
+          "stage": "experience_memory",
+          "executions": 100,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 10.000343664400098,
+          "execution_p95_seconds": 10.000111724998897
+        },
+        {
+          "stage": "failure_review",
+          "executions": 50,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 14.000057577240149,
+          "execution_p95_seconds": 14.000088048500038
+        },
+        {
+          "stage": "corrective_implement",
+          "executions": 50,
+          "queue_wait_average_seconds": 0.0,
+          "queue_wait_p95_seconds": 0.0,
+          "execution_average_seconds": 18.000060957959942,
+          "execution_p95_seconds": 18.00010179685005
+        }
+      ]
+    },
+    {
+      "experiment": "pipeline-5",
+      "label": "每角色 Worker 池",
+      "repetition": 3,
+      "task_count": 100,
+      "retry_task_count": 50,
+      "total_workers": 30,
+      "makespan_seconds": 522.006167769001,
+      "throughput_tasks_per_minute": 11.494117063105525,
+      "latency_p50_seconds": 307.0047164185007,
+      "latency_p95_seconds": 504.00593855895085,
+      "latency_p99_seconds": 519.0361158266697,
+      "queue_wait_average_seconds": 39.371684423714626,
+      "queue_wait_p95_seconds": 168.00398887490056,
+      "worker_utilization": 0.514044798247947,
+      "max_queue_depth": 100,
+      "completed_tasks": 100,
+      "stage_executions": 550,
+      "stage_metrics": [
+        {
+          "stage": "coordinator",
+          "executions": 100,
+          "queue_wait_average_seconds": 114.00363509967039,
+          "queue_wait_p95_seconds": 216.60438720980125,
+          "execution_average_seconds": 12.000074767589958,
+          "execution_p95_seconds": 12.000124419049826
+        },
+        {
+          "stage": "implement",
+          "executions": 100,
+          "queue_wait_average_seconds": 76.00008210333007,
+          "queue_wait_p95_seconds": 144.40019760999982,
+          "execution_average_seconds": 20.000074498950088,
+          "execution_p95_seconds": 20.00012944094997
+        },
+        {
+          "stage": "validation",
+          "executions": 150,
+          "queue_wait_average_seconds": 17.673620490153322,
+          "queue_wait_p95_seconds": 40.00051495674988,
+          "execution_average_seconds": 15.000065498540001,
+          "execution_p95_seconds": 15.000134628300383
+        },
+        {
+          "stage": "experience_memory",
+          "executions": 100,
+          "queue_wait_average_seconds": 5.9206840032857146e-05,
+          "queue_wait_p95_seconds": 0.00010990625032718525,
+          "execution_average_seconds": 10.000065147720015,
+          "execution_p95_seconds": 10.000124372100435
+        },
+        {
+          "stage": "failure_review",
+          "executions": 50,
+          "queue_wait_average_seconds": 5.4492439921887126e-05,
+          "queue_wait_p95_seconds": 0.00012069514878021431,
+          "execution_average_seconds": 14.000055196760004,
+          "execution_p95_seconds": 14.000098514700039
+        },
+        {
+          "stage": "corrective_implement",
+          "executions": 50,
+          "queue_wait_average_seconds": 0.06005987828004436,
+          "queue_wait_p95_seconds": 0.00011752204873118897,
+          "execution_average_seconds": 18.000052596099923,
+          "execution_p95_seconds": 18.000092387849783
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "tasks": 1,
+      "group": "serial-5",
+      "total_workers": 5,
+      "retry_tasks": 0,
+      "makespan_seconds": 57.00051242100005,
+      "throughput_tasks_per_minute": 1.0526221160407478,
+      "latency_p95_seconds": 57.00051242100005,
+      "queue_wait_p95_seconds": 9.706914999583205e-05,
+      "worker_utilization": 0.1999992790586889
+    },
+    {
+      "tasks": 1,
+      "group": "pipeline-5",
+      "total_workers": 30,
+      "retry_tasks": 0,
+      "makespan_seconds": 57.00295452299997,
+      "throughput_tasks_per_minute": 1.052577019947111,
+      "latency_p95_seconds": 57.00295452299997,
+      "queue_wait_p95_seconds": 0.002142693349958336,
+      "worker_utilization": 0.0333317364102599
+    },
+    {
+      "tasks": 10,
+      "group": "serial-5",
+      "total_workers": 5,
+      "retry_tasks": 5,
+      "makespan_seconds": 208.00151671999993,
+      "throughput_tasks_per_minute": 2.8845943503752745,
+      "latency_p95_seconds": 208.00149669679988,
+      "queue_wait_p95_seconds": 57.00070529019986,
+      "worker_utilization": 0.7740361992527386
+    },
+    {
+      "tasks": 10,
+      "group": "pipeline-5",
+      "total_workers": 30,
+      "retry_tasks": 5,
+      "makespan_seconds": 124.00414634399976,
+      "throughput_tasks_per_minute": 4.838547884806534,
+      "latency_p95_seconds": 124.00413937754976,
+      "queue_wait_p95_seconds": 12.003044037099745,
+      "worker_utilization": 0.21639192498795956
+    },
+    {
+      "tasks": 50,
+      "group": "serial-5",
+      "total_workers": 5,
+      "retry_tasks": 25,
+      "makespan_seconds": 852.005714724,
+      "throughput_tasks_per_minute": 3.52110314303681,
+      "latency_p95_seconds": 800.50507314105,
+      "queue_wait_p95_seconds": 530.0035830367998,
+      "worker_utilization": 0.9448342083770856
+    },
+    {
+      "tasks": 50,
+      "group": "pipeline-5",
+      "total_workers": 30,
+      "retry_tasks": 25,
+      "makespan_seconds": 297.00577265099946,
+      "throughput_tasks_per_minute": 10.100813776186058,
+      "latency_p95_seconds": 294.0055356461001,
+      "queue_wait_p95_seconds": 84.0038606037997,
+      "worker_utilization": 0.45173422098685334
+    },
+    {
+      "tasks": 100,
+      "group": "serial-5",
+      "total_workers": 5,
+      "retry_tasks": 50,
+      "makespan_seconds": 1647.0087448070008,
+      "throughput_tasks_per_minute": 3.6429679070727037,
+      "latency_p95_seconds": 1563.0082497578492,
+      "queue_wait_p95_seconds": 1139.0062040906976,
+      "worker_utilization": 0.9775336387422865
+    },
+    {
+      "tasks": 100,
+      "group": "pipeline-5",
+      "total_workers": 30,
+      "retry_tasks": 50,
+      "makespan_seconds": 522.006167769001,
+      "throughput_tasks_per_minute": 11.494117063105525,
+      "latency_p95_seconds": 504.00608034780026,
+      "queue_wait_p95_seconds": 168.00398887490056,
+      "worker_utilization": 0.514044798247947
+    }
+  ]
+}

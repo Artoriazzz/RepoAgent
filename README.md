@@ -167,6 +167,17 @@ The design borrows from **CPU instruction pipelines**: different instructions oc
 
 The stage-based pools improve throughput by approximately **158.6%** over three complete instances. These groups use 18 and 3 workers respectively, so the result combines stage overlap with additional resources and does not establish an equal-worker-count speedup. The full benchmark also includes a pipeline with one worker per role; see the [pipeline concurrency benchmark](https://github.com/Artoriazzz/RepoAgent/blob/full-stack-integration/docs/pipeline-concurrency-benchmark.md).
 
+**Task-scale experiment (2026-11-30)**: Using the same fixed stage durations, each group processed 1, 10, 50, or 100 tasks. The end-to-end group used 5 workers; the pipeline used 5 workers per role, or 30 total. Each configuration had one warmup and three measured repetitions; the table reports medians. All 24 measured runs completed with matching stage execution counts.
+
+| Tasks | End-to-End Time (s) | Pipeline Time (s) | End-to-End Tasks/min | Pipeline Tasks/min | Throughput Increase |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | 57.00 | 57.00 | 1.05 | 1.05 | Negligible |
+| 10 | 208.00 | 124.00 | 2.88 | 4.84 | 67.74% |
+| 50 | 852.01 | 297.01 | 3.52 | 10.10 | 186.87% |
+| 100 | 1647.01 | 522.01 | 3.64 | 11.49 | **215.52%** |
+
+At 100 tasks, total completion time fell by **68.31%**. One task cannot benefit from cross-task stage overlap. The 50% correction ratio is rounded to an integer, so the one-task group has no correction. These are fixed-delay scheduling simulations with unequal total worker counts, not equal-resource or live-LLM results. See [raw results and reproduction](docs/benchmarks/pipeline-scale5-20261130/README.md).
+
 | Design | Purpose |
 | --- | --- |
 | **Stage queues + role pools** | Scale roles independently; the current configuration supports 1–3 instances per role |
