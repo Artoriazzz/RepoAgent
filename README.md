@@ -178,6 +178,16 @@ The stage-based pools improve throughput by approximately **158.6%** over three 
 
 At 100 tasks, total completion time fell by **68.31%**. One task cannot benefit from cross-task stage overlap. The 50% correction ratio is rounded to an integer, so the one-task group has no correction. These are fixed-delay scheduling simulations with unequal total worker counts, not equal-resource or live-LLM results. See [raw results and reproduction](docs/benchmarks/pipeline-scale5-20261130/README.md).
 
+**Variable-duration experiment (2026-12-02)**: The follow-up compares 10, 50, and 100 tasks with 5 end-to-end workers versus 5 workers per stage (30 total). Localization and initial analysis take 26–36 seconds, failure analysis 22–28 seconds, and other stages 8–20 seconds. Stage-occurrence durations are sampled uniformly in advance and reused by both groups. Half the tasks require one corrective repair. Each configuration has three measured repetitions and no warmup; results below are medians.
+
+| Tasks | End-to-End Time (s) | Pipeline Time (s) | End-to-End Tasks/min | Pipeline Tasks/min | Throughput Increase |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 10 | 258.42 | 156.72 | 2.32 | 3.83 | 64.89% |
+| 50 | 1002.90 | 405.59 | 2.99 | 7.40 | 147.27% |
+| 100 | 2047.01 | 726.57 | 2.93 | 8.26 | **181.74%** |
+
+At 100 tasks, completion time falls by **64.51%**, from approximately 34.1 to 12.1 minutes. All 18 measured runs completed with matching stage execution counts. This is a thread-and-blocking-queue scheduling simulation, not an HTTP load test; it does not invoke LLMs, RabbitMQ, MySQL, or the SWE-bench harness. Unequal total worker counts mean the result does not establish an equal-resource pipeline speedup. See [raw results, duration ranges, and reproduction](docs/benchmarks/pipeline-variable5-20261202/README.md).
+
 | Design | Purpose |
 | --- | --- |
 | **Stage queues + role pools** | Scale roles independently; the current configuration supports 1–3 instances per role |
