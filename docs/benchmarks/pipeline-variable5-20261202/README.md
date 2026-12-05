@@ -48,3 +48,16 @@ python run_pipeline_scale_benchmark.py \
 
 线程调度及宿主机负载会影响实际耗时；任务路径与计划阶段耗时可按上述随机种子复现。
 原始 WSL 目录：`/home/artoria/workspace/backend/benchmark-results/scale-variable-workers5-20261202/results`。
+
+## P99 任务延迟补充
+
+| 任务数 | 完整实例 P99（秒） | 流水线 P99（秒） |
+| --- | ---: | ---: |
+| 10 | 253.15 | 156.47 |
+| 50 | 1002.36 | 400.68 |
+| 100 | 2002.37 | 704.26 |
+
+[P99 汇总 CSV](p99-summary.csv) 根据原始 `results.json` 中每轮的 `latency_p99_seconds` 取三轮中位数生成，
+不是重新执行实验，也不是把三轮样本合并后计算分位数。每轮任务延迟从提交计时至完成，包含排队，
+分位数使用线性插值。小样本（尤其 1 或 10 个任务）尾部分位数不稳定，不能用于生产 SLO 承诺。
+原始引擎及运行结果保持不变；后续正式脚本会在汇总 CSV 和 Markdown 直接显示 P99。

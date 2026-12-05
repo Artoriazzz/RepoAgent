@@ -188,6 +188,14 @@ At 100 tasks, total completion time fell by **68.31%**. One task cannot benefit 
 
 At 100 tasks, completion time falls by **64.51%**, from approximately 34.1 to 12.1 minutes. All 18 measured runs completed with matching stage execution counts. This is a thread-and-blocking-queue scheduling simulation, not an HTTP load test; it does not invoke LLMs, RabbitMQ, MySQL, or the SWE-bench harness. Unequal total worker counts mean the result does not establish an equal-resource pipeline speedup. See [raw results, duration ranges, and reproduction](docs/benchmarks/pipeline-variable5-20261202/README.md).
 
+| Tasks | End-to-End P99 Latency (s) | Pipeline P99 Latency (s) |
+| --- | ---: | ---: |
+| 10 | 253.15 | 156.47 |
+| 50 | 1002.36 | 400.68 |
+| 100 | 2002.37 | 704.26 |
+
+P99 covers queueing and execution from task submission to completion. Values are medians of the three per-run P99s, not pooled-sample percentiles. At 100 tasks, P99 decreases by **64.83%**. Ten-task tails have limited statistical resolution; these unequal-resource scheduling simulations are not production latency guarantees.
+
 | Design | Purpose |
 | --- | --- |
 | **Stage queues + role pools** | Scale roles independently; the current configuration supports 1–3 instances per role |
@@ -205,13 +213,13 @@ A single task follows its dependency order, while multiple tasks can use differe
 
 The project retains keyword retrieval for the non-Qdrant path and fallback. **The current Qdrant path ranks by vector similarity and quality, without keyword reranking.**
 
-| Approach | Read Path | Consistency Trade-off | Mean | P95 |
-| --- | --- | --- | ---: | ---: |
-| **MySQL candidate scan** | Load scoped vectors and content; compute cosine similarity in the application | Content comes from the primary store without replica lag | 35.75 ms | 39.96 ms |
-| **Previous Qdrant + MySQL lookup** | Retrieve candidate IDs from Qdrant, then batch-load content from MySQL | Primary-store state and revision checks reject stale hits; asynchronous indexing can still miss candidates | 3.20 ms | 3.89 ms |
-| **Current Qdrant payload read** | Retrieve full content and quality scores directly from Qdrant | Eventual consistency; older experience can briefly remain visible until priority removal or reconciliation | **2.72 ms** | **3.33 ms** |
+| Approach | Read Path | Consistency Trade-off | Mean | P95 | P99 |
+| --- | --- | --- | ---: | ---: | ---: |
+| **MySQL candidate scan** | Load scoped vectors and content; compute cosine similarity in the application | Content comes from the primary store without replica lag | 35.75 ms | 39.96 ms | 42.90 ms |
+| **Previous Qdrant + MySQL lookup** | Retrieve candidate IDs from Qdrant, then batch-load content from MySQL | Primary-store state and revision checks reject stale hits; asynchronous indexing can still miss candidates | 3.20 ms | 3.89 ms | 4.74 ms |
+| **Current Qdrant payload read** | Retrieve full content and quality scores directly from Qdrant | Eventual consistency; older experience can briefly remain visible until priority removal or reconciliation | **2.72 ms** | **3.33 ms** | **3.77 ms** |
 
-The WSL benchmark used **240 real structured memories, 300 queries, and 900 measurements per approach**, excluding embedding generation and returning full Top-4 content. Payload reads reduced mean latency by **92.39%** versus MySQL candidate scans and **15.03%** versus the previous lookup path. The MySQL group did not use a native vector index. These are serial storage-path measurements, not concurrent-capacity or full Spring Boot API benchmarks. See the [retrieval benchmark](backend/docs/memory-retrieval-benchmark.md) for settings and the connection-latency control experiment.
+The WSL benchmark used **240 real structured memories, 300 queries, and 900 measurements per approach**, excluding embedding generation and returning full Top-4 content. Payload reads reduced mean latency by **92.39%** versus MySQL candidate scans and **15.03%** versus the previous lookup path. The MySQL group did not use a native vector index. These are serial storage-path measurements, not concurrent-capacity or full Spring Boot API benchmarks. See the [retrieval benchmark](docs/benchmarks/memory-read-paths-20261129/README.md) for settings and the connection-latency control experiment. P99 is computed over the 900 storage-path timings per approach and excludes embedding and Agent inference.
 
 See the designs for [experience RAG](https://github.com/Artoriazzz/RepoAgent/blob/full-stack-integration/backend/docs/memory-rag-design.md), [task admission and leases](https://github.com/Artoriazzz/RepoAgent/blob/full-stack-integration/backend/docs/repair-admission-quota-and-lease-design.md), and the [backend API](https://github.com/Artoriazzz/RepoAgent/blob/full-stack-integration/backend/README.md).
 

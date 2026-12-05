@@ -449,13 +449,14 @@ def _markdown_report(
         f"任务数：{settings['taskCount']}；失败后纠正比例：{settings['retryRatio']:.0%}；"
         f"重复次数：{settings['repetitions']}。",
         "",
-        "| 实验组 | Worker 总数 | 总耗时(s) | 吞吐(任务/min) | P95延迟(s) | P95排队(s) | 利用率 | 吞吐提升 |",
-        "|---|---:|---:|---:|---:|---:|---:|---:|",
+        "| 实验组 | Worker 总数 | 总耗时(s) | 吞吐(任务/min) | P95延迟(s) | P99延迟(s) | P95排队(s) | 利用率 | 吞吐提升 |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for item in aggregates:
         lines.append(
             f"| {item.label} | {item.total_workers} | {item.makespan_seconds:.3f} | "
             f"{item.throughput_tasks_per_minute:.2f} | {item.latency_p95_seconds:.3f} | "
+            f"{item.latency_p99_seconds:.3f} | "
             f"{item.queue_wait_p95_seconds:.3f} | {item.worker_utilization:.1%} | "
             f"{item.throughput_gain_vs_serial_1:.2f}x |"
         )

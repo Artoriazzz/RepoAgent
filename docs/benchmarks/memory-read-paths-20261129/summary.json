@@ -1,0 +1,45 @@
+{
+  "corpus": 240,
+  "queries": 300,
+  "rounds": 3,
+  "warmup_per_mode": 20,
+  "top_k": 4,
+  "vector_dimension": 512,
+  "candidate_limit": 16,
+  "qdrant_exact": true,
+  "mysql_native_vector_index": false,
+  "embedding_time_included": false,
+  "mismatched_top4": 0,
+  "http_keep_alive": false,
+  "query_vector_pooling": "mean_of_normalized_chunks_then_normalize",
+  "mysql_version": "8.4.11",
+  "paths": {
+    "mysql_scan_cosine": {
+      "samples": 900,
+      "mean_ms": 35.74847920777778,
+      "p50_ms": 35.217736,
+      "p95_ms": 39.96300805,
+      "p99_ms": 42.90472119,
+      "min_ms": 32.942169,
+      "max_ms": 47.62441
+    },
+    "qdrant_ids_mysql_body": {
+      "samples": 900,
+      "mean_ms": 3.2007937222222225,
+      "p50_ms": 3.1478795,
+      "p95_ms": 3.89423555,
+      "p99_ms": 4.737046629999998,
+      "min_ms": 2.437692,
+      "max_ms": 7.411137
+    },
+    "qdrant_full_payload": {
+      "samples": 900,
+      "mean_ms": 2.7197163733333336,
+      "p50_ms": 2.680446,
+      "p95_ms": 3.3267799499999997,
+      "p99_ms": 3.77051073,
+      "min_ms": 2.051746,
+      "max_ms": 4.989934
+    }
+  }
+}

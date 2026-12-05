@@ -65,7 +65,7 @@ def main():
                     save(args.output / "results.json", result)
         for experiment in experiments:
             runs = [r for r in result["runs"] if r["task_count"] == count and r["experiment"] == experiment.key]
-            fields = ["makespan_seconds", "throughput_tasks_per_minute", "latency_p95_seconds",
+            fields = ["makespan_seconds", "throughput_tasks_per_minute", "latency_p95_seconds", "latency_p99_seconds",
                       "queue_wait_p95_seconds", "worker_utilization"]
             result["summary"].append({"tasks": count, "group": experiment.key,
                 "total_workers": experiment.total_workers, "retry_tasks": runs[0]["retry_task_count"],

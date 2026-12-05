@@ -40,3 +40,17 @@ python scripts/run_pipeline_scale_benchmark.py \
 `8c77c9c501481fc07691623e93a472173f171928615f21cf83edf2195e1e7183`。
 原始 WSL 输出目录：
 `/home/artoria/workspace/backend/benchmark-pipeline-scale5-20261130/results`。
+
+## P99 任务延迟补充
+
+| 任务数 | 完整实例 P99（秒） | 流水线 P99（秒） |
+| --- | ---: | ---: |
+| 1 | 57.00 | 57.00 |
+| 10 | 208.00 | 124.00 |
+| 50 | 833.88 | 297.01 |
+| 100 | 1630.18 | 519.04 |
+
+[P99 汇总 CSV](p99-summary.csv) 根据原始 `results.json` 中每轮的 `latency_p99_seconds` 取三轮中位数生成，
+不是重新执行实验，也不是把三轮样本合并后计算分位数。每轮任务延迟从提交计时至完成，包含排队，
+分位数使用线性插值。小样本（尤其 1 或 10 个任务）尾部分位数不稳定，不能用于生产 SLO 承诺。
+原始引擎及运行结果保持不变；后续正式脚本会在汇总 CSV 和 Markdown 直接显示 P99。
