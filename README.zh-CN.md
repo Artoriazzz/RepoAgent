@@ -149,6 +149,32 @@ flowchart LR
 
 ![RepoAgent 流水线执行与 Agent 池：各阶段独立消费队列，不同任务重叠执行](docs/assets/agent-pool-pipeline.png)
 
+**角色进程与任务协程（新架构）**：每类 Agent 使用一个长驻进程，对应一条 RabbitMQ 队列；并发容量由进程内的任务协程控制，而不是复制多个同角色进程。下图内部结构适用于所有角色进程，以三个任务协程为例。
+
+```text
+Worker 管理进程
+│
+├─ Coordinator 进程 → Coordinator 队列
+├─ Implement 进程   → Implement 队列
+├─ Validation 进程  → Validation 队列
+└─ 其他角色进程：Failure Review、Corrective Implement、Experience Memory
+   │
+   │ 每个角色进程内部：
+   ├─ 主线程：asyncio 事件循环
+   │  ├─ 异步消息消费者
+   │  ├─ 任务协程 A → 独立 Session → Agent Loop
+   │  ├─ 任务协程 B → 独立 Session → Agent Loop
+   │  └─ 任务协程 C → 独立 Session → Agent Loop
+   │
+   └─ 心跳线程
+      └─ 上报进程状态和所有活跃任务
+```
+
+同一角色进程内的任务协程共享 Runtime 池，执行时借用、结束后归还；Session、历史上下文、工具状态和工作目录按任务隔离。同步编排由有界线程兼容，实际 Agent Loop 调度回共享事件循环；同步模型与工具调用在线程池执行，避免堵住其他任务协程。
+
+新架构代码已在开发工作区实现并通过针对性测试，尚未切换 WSL 运行服务。下方吞吐量和 P99 来自历史线程/队列模拟，不是新架构的端到端实测结果。
+
+
 这套调度借鉴了 **CPU 指令流水线**：CPU 将指令拆成多个阶段，让不同指令同时占用不同阶段；这里将一次修复拆成分析、代码修复、验证和经验沉淀，让不同 Issue 在各阶段交错推进。例如，任务 A 进入验证时，任务 B 可以修复代码，任务 C 同时进行分析。
 
 - **阶段间交接**：RabbitMQ 队列缓冲待执行任务，阶段产物与任务状态保存本次修复的进度，下一阶段领取后继续执行。

@@ -147,6 +147,31 @@ The backend separates task context from reusable, stateless Agent pools. Each ex
 
 ![RepoAgent stage queues and Agent pools: overlapping execution across tasks](docs/assets/agent-pool-pipeline.png)
 
+**Role processes and task coroutines (new architecture)**: Each Agent role has one long-lived process and one RabbitMQ queue. Concurrency is bounded within the process rather than by replicating role processes. The internal structure below applies to every role process; three task coroutines are shown as an example.
+
+```text
+Worker supervisor process
+|
++-- Coordinator process -> Coordinator queue
++-- Implement process   -> Implement queue
++-- Validation process  -> Validation queue
+`-- Other role processes: Failure Review, Corrective Implement, Experience Memory
+    |
+    | Inside each role process:
+    +-- Main thread: asyncio event loop
+    |   +-- Asynchronous message consumer
+    |   +-- Task coroutine A -> isolated Session -> Agent Loop
+    |   +-- Task coroutine B -> isolated Session -> Agent Loop
+    |   `-- Task coroutine C -> isolated Session -> Agent Loop
+    |
+    `-- Heartbeat thread
+        `-- Reports process status and all active tasks
+```
+
+Task coroutines share the role process's Runtime pool and return borrowed runtimes after execution. Sessions, history, tool state, and worktrees remain task-specific. Bounded threads support synchronous orchestration while actual Agent Loops run on the shared event loop; blocking model and tool calls are offloaded to threads.
+
+The implementation is in the development workspace and has passed focused tests, but has not replaced the running WSL services. Throughput and P99 figures below come from historical thread-and-queue simulations, not end-to-end measurements of this new architecture.
+
 The design borrows from **CPU instruction pipelines**: different instructions occupy different stages concurrently. Here, repair tasks overlap analysis, code repair, validation, and experience curation. While task A is being validated, task B can be repaired and task C analyzed.
 
 - **Stage handoffs**: RabbitMQ buffers pending work; stage artifacts and persisted task state carry progress into the next stage.
