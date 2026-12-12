@@ -211,6 +211,107 @@ P99 包含任务从提交到完成的排队和执行时间，按每轮分位数�
 
 单个任务按依赖关系推进，多任务可以并行占用不同角色的资源。调度基准方法见 [流水线并发实验](docs/pipeline-concurrency-benchmark.md)。
 
+### 按资源解耦的三服务架构
+
+![RepoAgent 三服务架构：Java 控制服务、单任务多进程 Agent 服务与远程 Sandbox，通过 gRPC 与 MinIO 跨机协作](docs/assets/three-services-architecture.png)
+
+#### 启发思路
+
+早期采用多阶段流水线，核心出发点是通过**限制各阶段 Agent 的实例数量，间接控制对 GPU 推理的并发度**，同时让不同任务在推理与测试阶段错开推进，避免资源空转。上节保留了这一阶段的设计与实验结果。
+
+但在进一步演进中发现，通过拆分业务阶段来间接管理资源存在明显局限：
+
+1. **调度职责错位**：用业务侧的 Agent 数量去硬限制 GPU 并发不够灵活，GPU 算力的排队、批处理和并发控制本应由模型推理服务自身完成。
+2. **资源耦合与扩展受限**：重 CPU / 磁盘的 Git 与 Docker 单测仍和轻量 Python 编排混在一起，不仅互相争抢宿主机资源，也导致 Python 节点更换机器后无法访问本地代码目录，难以按真实瓶颈独立扩容。
+
+因此，架构演进的核心思路调整为**按物理资源类型（GPU、CPU / 容器、内存编排、控制状态）彻底解耦，并将各类资源的调度交给各自专业的服务或框架**：
+
+- **GPU 算力**：完全外置给模型推理服务或 GPU 集群，由推理引擎自身负责请求排队与并发调度。
+- **CPU 与磁盘（Git 仓库与测试容器）**：独立部署为 **Sandbox 沙箱服务**，容器隔离与资源配额交由 Docker / K8s 管理。
+- **内存与网络 I/O（Agent 编排）**：独立部署为 **Python Worker 服务**，以多个长驻单任务进程竞争消费同一入口队列；任务分发与并发背压交由 RabbitMQ，崩溃重启交由容器或系统守护进程。
+- **控制面与状态管理**：独立部署为 **Java 控制服务**，入口限流与负载均衡交由网关及现成框架，业务代码只聚焦状态机、Outbox、任务租约、Checkpoint 与沙箱 Fencing 等核心规则。
+
+完成资源解耦后，各层均可按自身负载独立扩缩容，业务层不再需要通过多条阶段队列做间接资源调度，从而收敛为更简洁的**三服务单队列架构**。这里的三服务不包含外置模型推理服务；新方案也不意味着单任务必然比流水线更快，上节历史吞吐量不能直接作为新方案的性能结论。
+
+**跨机协作方式**：Java 在 `task_workspace` 保存 Sandbox 的直连 endpoint 和 workspaceId；Agent 通过 gRPC 读取、修改该工作区并运行测试，不在自己的服务器检出代码。Agent 向 MinIO 归档角色对话、结构化交付物与上下文清单，Sandbox 归档累计补丁、冻结测试和命令日志；恢复时各自读取所需产物并校验 SHA-256，三类服务器不依赖共享本地目录。
+
+以下图示对应独立开发目录 `repoagent-task-platform` 的新实现，不表示旧版阶段队列服务已切换，也不表示物理三机故障验收已完成。
+
+#### 图 1：Java 控制服务器
+
+```text
+【Java 控制服务器】
+└── 1 个长驻 Spring Boot（JVM）进程
+    │
+    ├─ ① HTTP 业务线程池（Tomcat）
+    │   └─ CreateTask：事务写入 task + outbox；CancelTask；进度与监控查询
+    │
+    ├─ ② gRPC 服务端线程池（grpc-java）
+    │   └─ ClaimTask / PrepareWorkspace / RenewLease / SaveCheckpoint
+    │      CompleteTask / SearchMemories / ReportWorkerHeartbeat
+    │
+    └─ ③ 后台定时任务线程池（Spring TaskScheduler，@Scheduled）
+        ├─ Outbox：短事务领取事件 → 发 RabbitMQ → 等待 Confirm 后回写
+        ├─ 沙箱准备与清理：事务外 gRPC 调用；清理由持久化 Outbox 事件驱动
+        ├─ 租约恢复：扫描过期任务 → 清租约、置 PENDING、写恢复 Outbox
+        └─ 记忆与索引：提案处理、版本提交、Embedding、Qdrant 同步与游标对账
+```
+
+后台工作共享调度线程池，而非每项业务永久绑定一条专属线程；远程调用不占用长数据库事务，但仍会占用执行它的调度线程。线程池避免单线程调度串行等待，不代表慢任务完全不会互相影响。
+
+#### 图 2：Python Agent 服务器
+
+```text
+【Python Agent 服务器】
+由 systemd / Docker / K8s 启动 M 个长驻进程，共同消费 repair.task.queue
+├─ Worker 进程 #1：prefetch=1，同一时刻只执行一个完整任务
+├─ Worker 进程 #2：同上，独立进程与 Python 解释器，可利用其他 CPU 核心
+└─ Worker 进程 #M：同上
+    │
+    ▼ 单个 Worker 的业务线程：1 + 1 + 1，0 协程，无 RuntimePool 借还队列
+    ├─ ① 主线程：独占唯一 pika RabbitMQ 连接
+    │   └─ process_data_events() 处理收发及 AMQP 心跳；消息交给工作线程
+    │      工作线程通过 add_callback_threadsafe 回调主线程
+    │      主线程在原 Channel 上执行 basic_ack / basic_nack
+    │
+    ├─ ② 唯一工作线程：纯同步执行当前任务
+    │   └─ ClaimTask → PrepareWorkspace → 同步状态机直调各角色
+    │      测试设计 → 定位规划 → 实现 → 验证 → 失败分析 / 记忆提案
+    │      每阶段通过 gRPC 调 Sandbox 工具，结束后 SaveCheckpoint
+    │      失败按规则在进程内返回目标角色，最后 CompleteTask
+    │      双层 Agent Loop 用 yield 同步生成器，不使用 asyncio
+    │
+    └─ ③ 心跳与续租守护线程：复用进程 gRPC 长连接
+        └─ 每 15s 上报容量与活跃任务；每 30s 为当前单任务调用 RenewLease
+           续租被拒后置位停止标志，工作线程在执行检查点退出
+```
+
+每个角色的静态配置在进程内复用，每次调用创建独立会话。`1 + 1 + 1` 指业务线程，gRPC / SDK 可能另有内部线程。单 Worker 崩溃重启不会带走其他 Worker 的任务，但宿主机故障或宿主机 OOM 仍可能影响多个进程，需配合容器资源限制；卡死重启由平台探针或外部监督完成。
+
+#### 图 3：Sandbox 沙箱服务器
+
+```text
+【Sandbox 沙箱服务器】
+└── 1 个长驻 Python gRPC 守护进程
+    │ 本机持有 Git 裸仓库镜像与工作区目录，不与 Agent 机共享目录
+    │
+    ├─ ① gRPC 工作线程池（ThreadPoolExecutor，16 线程）
+    │   └─ 按 workspaceId 加线程锁与文件排他锁 flock，校验签名及水位
+    │      workspaceGeneration / leaseEpoch / stepSeq
+    │      ├─ 管理：CreateWorkspace / RestoreToCheckpoint / AbortAndDestroyWorkspace
+    │      └─ 工具：ReadFile / EditFile / RunStaticCheck / SealAndExportCheckpoint
+    │         命令：StartCommand / PollCommand / CancelCommand
+    │
+    ├─ ② 命令超时清理守护线程（每秒 sweep）
+    │   └─ 扫描超时或凭证过期的在途 commandId，终止对应受管命令 / 测试容器
+    │
+    └─ ③ 短期外部命令与容器（按需启动）
+        ├─ git：检出工作区、硬重置、导出相对 base_sha 的完整累计补丁
+        └─ Docker 测试容器：禁外网、限 CPU / 内存、源码只读挂载，执行 pytest
+```
+
+阶段交接前先静默工作区并导出检查点；接管时先按 Git 基线与最近已提交检查点恢复，再允许新租约继续操作。工具调用超时不代表命令已结束，必须通过 commandId 查询或取消，不能直接重复执行有副作用的命令。
+
 ### 面向版本与并发更新的经验 RAG
 
 **高并发记忆服务**：结合 Qdrant 与 MySQL，兼顾记忆检索速度与并发更新的可靠性。检索侧由 Qdrant 按全局/仓库作用域进行向量召回，结合历史使用质量重排，直接从 Payload 返回完整正文；在固定数据规模的微基准中，相比 MySQL 候选扫描，平均检索耗时降低约 **92%**。存储侧将修复任务的改进先保存为提案，再由合并 Worker 异步处理；提交时通过基础版本校验、悲观写锁与实体乐观锁防止并发覆盖，并在同一 MySQL 事务中保存记忆变更和索引同步待办，通过后台重试与定期全量对账保障双库最终一致性。经验仅作为 Coordinator 的参考假设，采用前仍需对照当前源码核验。
